@@ -136,7 +136,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <div style={{ fontSize: "22px", color: "#6B7280", fontWeight: 600 }}>
-            Android 7.0+ • 24.8 MB
+            Android 7.0+ • 87.5 MB
           </div>
         </div>
       </div>

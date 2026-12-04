@@ -6,12 +6,12 @@ export const APP_RELEASE = {
   name: "VibeMatch",
   version: "1.0.0",
   packageName: "com.vibematch.app",
-  fileName: "VibeMatch-v1.0.0.apk",
+  fileName: "app-release.apk",
   downloadApiPath: "/api/download",
-  directFilePath: "/downloads/VibeMatch-v1.0.0.apk",
+  directFilePath: "/downloads/app-release.apk",
   minAndroid: "Android 7.0+",
   architecture: "Universal (arm64-v8a / armeabi-v7a)",
-  fileSize: "24.8 MB",
+  fileSize: "87.5 MB",
   updatedAt: "2026-12-04",
   playStoreStatus: "Direct Website APK Only (Not on Google Play Store)",
 };
@@ -127,10 +127,10 @@ export const APP_SCREENSHOTS: AppScreenshot[] = [
   {
     src: "/screenshots/splash.png",
     alt: "VibeMatch app splash screen featuring the pink heart chat mascot",
-    title: "Lightweight & Fast",
+    title: "Fast & Clean Experience",
     caption:
-      "Clean Android APK under 25 MB designed to open quickly even on budget phones and 4G networks.",
-    badge: "24.8 MB APK",
+      "Official Android APK v1.0.0 optimized to launch quickly and run smoothly on 4G and Wi-Fi networks.",
+    badge: "v1.0.0 APK",
   },
 ];
 
@@ -158,7 +158,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How do I install the VibeMatch APK safely on Android?",
     answer:
-      "Tap 'Download Official APK' on this website to save VibeMatch-v1.0.0.apk. Open the downloaded file from your browser or Downloads folder, tap 'Settings' when prompted to allow 'Install unknown apps' for your browser, and confirm Install.",
+      "Tap 'Download Official APK' on this website to save app-release.apk. Open the downloaded file from your browser or Downloads folder, tap 'Settings' when prompted to allow 'Install unknown apps' for your browser, and confirm Install.",
   },
   {
     question: "Do I need to upload real photos or share my phone number?",

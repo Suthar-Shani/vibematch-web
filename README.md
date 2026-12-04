@@ -7,7 +7,7 @@ Official Next.js 16 website for **VibeMatch** — featuring direct official Andr
 Place your signed release APK at:
 
 ```text
-public/downloads/VibeMatch-v1.0.0.apk
+public/downloads/app-release.apk
 ```
 
 When present, `/api/download` streams the binary directly with `application/vnd.android.package-archive` headers. You can also update version, file name, size, and Android requirements in `src/lib/site.ts`.
