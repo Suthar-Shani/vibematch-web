@@ -2,25 +2,39 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #181024;
+  --brand-pink: #ff4479;
+  --brand-magenta: #b81d5b;
+  --brand-plum: #3b1749;
+  --brand-violet: #6b21a8;
+  --brand-emerald: #059669;
+  --surface-soft: #faf7fc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, #ff4479 0%, #c0266a 55%, #5b21b6 100%);
+}
+
+.gradient-hero-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 68, 121, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14), transparent 40%),
+    linear-gradient(180deg, #fff9fb 0%, #ffffff 65%, #faf6ff 100%);
 }
