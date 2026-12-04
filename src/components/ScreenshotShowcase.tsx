@@ -12,10 +12,13 @@ export function ScreenshotShowcase() {
     <div className="grid items-center gap-10 lg:grid-cols-12">
       <div className="flex justify-center lg:col-span-5">
         <div className="relative mx-auto w-[280px] sm:w-[300px]">
-          <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-tr from-pink-400/25 via-purple-400/20 to-emerald-300/20 blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2.75rem] border-[8px] border-slate-900 bg-white shadow-2xl shadow-purple-950/20">
+          <div className="animate-blob-pulse absolute -inset-6 rounded-[3rem] bg-gradient-to-tr from-pink-400/25 via-purple-400/20 to-emerald-300/20 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2.75rem] border-[8px] border-slate-900 bg-white shadow-2xl shadow-purple-950/20 transition-transform duration-500 hover:scale-[1.015]">
             <div className="mx-auto mt-2 h-1.5 w-16 rounded-full bg-slate-200" />
-            <div className="relative aspect-[9/19.2] w-full overflow-hidden bg-white">
+            <div
+              key={active.src}
+              className="animate-screen-in relative aspect-[9/19.2] w-full overflow-hidden bg-white"
+            >
               <Image
                 src={active.src}
                 alt={active.alt}
@@ -28,7 +31,10 @@ export function ScreenshotShowcase() {
           </div>
           <div className="mt-4 flex justify-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
               {active.badge}
             </span>
           </div>
@@ -43,10 +49,10 @@ export function ScreenshotShowcase() {
               key={item.src}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group rounded-2xl border p-5 text-left transition-all ${
+              className={`group rounded-2xl border p-5 text-left transition-all duration-300 ${
                 isSelected
-                  ? "border-[#FF4479] bg-gradient-to-br from-pink-50/90 to-purple-50/70 shadow-md shadow-pink-500/10"
-                  : "border-slate-200/90 bg-white hover:border-pink-200 hover:bg-pink-50/30"
+                  ? "-translate-y-0.5 border-[#FF4479] bg-gradient-to-br from-pink-50/90 to-purple-50/70 shadow-md shadow-pink-500/10"
+                  : "border-slate-200/90 bg-white hover:-translate-y-0.5 hover:border-pink-200 hover:bg-pink-50/30 hover:shadow-sm"
               }`}
             >
               <div className="flex items-center justify-between gap-2">

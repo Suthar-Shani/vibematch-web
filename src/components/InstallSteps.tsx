@@ -33,10 +33,10 @@ export function InstallSteps() {
           return (
             <div
               key={item.step}
-              className="relative rounded-3xl border border-pink-100 bg-white p-7 shadow-lg shadow-purple-950/5"
+              className="group relative rounded-3xl border border-pink-100 bg-white p-7 shadow-lg shadow-purple-950/5 transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-xl hover:shadow-pink-500/10"
             >
               <div className="flex items-center justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF4479] to-[#B81D5B] text-white shadow-md shadow-pink-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF4479] to-[#B81D5B] text-white shadow-md shadow-pink-500/20 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
                   <Icon className="h-6 w-6" />
                 </div>
                 <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-[#6B21A8]">
@@ -70,7 +70,7 @@ export function InstallSteps() {
         </div>
         <a
           href={APP_RELEASE.downloadApiPath}
-          className="shrink-0 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-emerald-700"
+          className="cta-shine shrink-0 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:scale-[1.03] hover:bg-emerald-700"
         >
           Get {APP_RELEASE.fileName}
         </a>

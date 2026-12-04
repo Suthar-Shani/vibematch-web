@@ -60,7 +60,7 @@ export default function ComparePage() {
         <span>Back to VibeMatch Home</span>
       </Link>
 
-      <header className="mt-6">
+      <header className="animate-fade-up mt-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-50 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#B81D5B]">
           <Sparkles className="h-3.5 w-3.5" />
           <span>Detailed App Comparison</span>
@@ -155,7 +155,7 @@ export default function ComparePage() {
           <div className="flex flex-wrap gap-3">
             <a
               href={APP_RELEASE.downloadApiPath}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-pink-500/25 transition-transform hover:scale-[1.02]"
+              className="cta-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-pink-500/25 transition-transform duration-300 hover:scale-[1.03]"
             >
               <Download className="h-4 w-4" />
               <span>Download APK Free</span>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { APP_RELEASE, SITE_URL } from "@/lib/site";
 import { InstallSteps } from "@/components/InstallSteps";
+import { ApkQrCard } from "@/components/ApkQrCard";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -128,81 +129,89 @@ export default function DownloadPage({
         <span>Back to VibeMatch Home</span>
       </Link>
 
-      <div className="mt-6 rounded-[2rem] border border-pink-100 bg-gradient-to-br from-[#FFF6F9] via-white to-[#F7F3FF] p-8 shadow-xl shadow-purple-950/5 sm:p-12">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <span>{APP_RELEASE.playStoreStatus}</span>
-        </div>
-
-        <h1 className="mt-5 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
-          Download VibeMatch APK
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-          Install the official Android package directly from our website for
-          100% free HD voice calls, video calls, free avatars, and regional
-          language matching.
-        </p>
-
-        <Suspense fallback={null}>
-          <ApkStatusBanner searchParams={searchParams} />
-        </Suspense>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-pink-100 bg-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-              <Smartphone className="h-4 w-4 text-[#B81D5B]" />
-              <span>Version</span>
-            </div>
-            <p className="mt-1.5 text-base font-extrabold text-slate-900">
-              v{APP_RELEASE.version}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-pink-100 bg-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-              <HardDrive className="h-4 w-4 text-[#B81D5B]" />
-              <span>File Size</span>
-            </div>
-            <p className="mt-1.5 text-base font-extrabold text-slate-900">
-              {APP_RELEASE.fileSize}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-pink-100 bg-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+      <div className="animate-fade-up mt-6 rounded-[2rem] border border-pink-100 bg-gradient-to-br from-[#FFF6F9] via-white to-[#F7F3FF] p-8 shadow-xl shadow-purple-950/5 sm:p-10">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-800">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Requirement</span>
+              <span>{APP_RELEASE.playStoreStatus}</span>
             </div>
-            <p className="mt-1.5 text-base font-extrabold text-slate-900">
-              {APP_RELEASE.minAndroid}
+
+            <h1 className="mt-5 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
+              Download VibeMatch APK
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+              Install the official Android package directly from our website for
+              100% free HD voice calls, video calls, free avatars, and regional
+              language matching.
             </p>
+
+            <Suspense fallback={null}>
+              <ApkStatusBanner searchParams={searchParams} />
+            </Suspense>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-pink-100 bg-white p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                  <Smartphone className="h-4 w-4 text-[#B81D5B]" />
+                  <span>Version</span>
+                </div>
+                <p className="mt-1.5 text-base font-extrabold text-slate-900">
+                  v{APP_RELEASE.version}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-pink-100 bg-white p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                  <HardDrive className="h-4 w-4 text-[#B81D5B]" />
+                  <span>File Size</span>
+                </div>
+                <p className="mt-1.5 text-base font-extrabold text-slate-900">
+                  {APP_RELEASE.fileSize}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-pink-100 bg-white p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <span>Requirement</span>
+                </div>
+                <p className="mt-1.5 text-base font-extrabold text-slate-900">
+                  {APP_RELEASE.minAndroid}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-pink-100 bg-white p-4">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                  <Calendar className="h-4 w-4 text-[#6B21A8]" />
+                  <span>Updated</span>
+                </div>
+                <p className="mt-1.5 text-base font-extrabold text-slate-900">
+                  {APP_RELEASE.updatedAt}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={APP_RELEASE.downloadApiPath}
+                className="cta-shine inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-7 py-4 text-base font-extrabold text-white shadow-xl shadow-pink-500/25 transition-all duration-300 hover:scale-[1.03]"
+              >
+                <Download className="h-5 w-5" />
+                <span>Download {APP_RELEASE.fileName}</span>
+              </a>
+              <Link
+                href="/compare"
+                className="inline-flex items-center justify-center rounded-full border border-purple-200 bg-white px-5 py-4 text-sm font-bold text-[#4C1D57] transition-colors hover:bg-purple-50"
+              >
+                Compare vs Other Apps
+              </Link>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-pink-100 bg-white p-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
-              <Calendar className="h-4 w-4 text-[#6B21A8]" />
-              <span>Updated</span>
-            </div>
-            <p className="mt-1.5 text-base font-extrabold text-slate-900">
-              {APP_RELEASE.updatedAt}
-            </p>
+          <div className="lg:col-span-5">
+            <ApkQrCard />
           </div>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a
-            href={APP_RELEASE.downloadApiPath}
-            className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-pink-500/25 transition-all hover:scale-[1.02]"
-          >
-            <Download className="h-5 w-5" />
-            <span>Download {APP_RELEASE.fileName}</span>
-          </a>
-          <Link
-            href="/compare"
-            className="inline-flex items-center justify-center rounded-full border border-purple-200 bg-white px-6 py-4 text-sm font-bold text-[#4C1D57] transition-colors hover:bg-purple-50"
-          >
-            See Why Users Prefer VibeMatch Over Other Apps
-          </Link>
         </div>
       </div>
 

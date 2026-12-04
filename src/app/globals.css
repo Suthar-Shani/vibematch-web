@@ -38,3 +38,206 @@ body {
     radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14), transparent 40%),
     linear-gradient(180deg, #fff9fb 0%, #ffffff 65%, #faf6ff 100%);
 }
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-4deg);
+  }
+}
+
+@keyframes floatFront {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blobPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes arrowDownBounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes qrScanSweep {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(130px);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.2) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6.5s ease-in-out 1.2s infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 7s ease-in-out infinite;
+}
+
+.animate-float-front {
+  animation: floatFront 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-screen-in {
+  animation: screenFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-blob-pulse {
+  animation: blobPulse 7s ease-in-out infinite;
+}
+
+.animate-arrow-bounce {
+  animation: arrowDownBounce 1.25s ease-in-out infinite;
+}
+
+.animate-qr-scan {
+  animation: qrScanSweep 2.4s ease-in-out infinite;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 4.8s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparklePulse 3s ease-in-out infinite;
+}
+
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 0.7s ease;
+}
+
+.cta-shine:hover::after {
+  transform: translateX(300%) skewX(-20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-alt,
+  .animate-float-front,
+  .animate-fade-up,
+  .animate-screen-in,
+  .animate-blob-pulse,
+  .animate-arrow-bounce,
+  .animate-qr-scan,
+  .animate-gentle-sway,
+  .animate-sparkle {
+    animation: none !important;
+  }
+  .cta-shine::after {
+    display: none;
+  }
+}

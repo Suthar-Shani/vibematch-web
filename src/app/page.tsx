@@ -21,7 +21,9 @@ import {
 import { ScreenshotShowcase } from "@/components/ScreenshotShowcase";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { InstallSteps } from "@/components/InstallSteps";
+import { ApkQrCard } from "@/components/ApkQrCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 
 const FEATURES = [
@@ -91,9 +93,12 @@ export default function HomePage() {
       <section className="gradient-hero-bg relative overflow-hidden border-b border-pink-100/70 pb-20 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-pink-200 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
+            <div className="animate-fade-up inline-flex flex-wrap items-center gap-2 rounded-full border border-pink-200 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
               <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
                 HD • FREE CALLS
               </span>
               <span className="text-slate-300">|</span>
@@ -102,7 +107,10 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl lg:text-6xl lg:leading-[1.07]">
+            <h1
+              style={{ animationDelay: "80ms" }}
+              className="animate-fade-up mt-6 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl lg:text-6xl lg:leading-[1.07]"
+            >
               Free Voice &amp; Video Calls.{" "}
               <span className="bg-gradient-to-r from-[#FF4479] via-[#C0266A] to-[#6B21A8] bg-clip-text text-transparent">
                 Zero Coins.
@@ -110,7 +118,10 @@ export default function HomePage() {
               Real Vibes.
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            <p
+              style={{ animationDelay: "150ms" }}
+              className="animate-fade-up mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
+            >
               Meet new friends anonymously on{" "}
               <strong className="font-bold text-slate-900">VibeMatch</strong>.
               Pick a 100% free avatar, match by gender and language, and enjoy
@@ -118,17 +129,20 @@ export default function HomePage() {
               without the coins or VIP paywalls found on other calling apps.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div
+              style={{ animationDelay: "220ms" }}
+              className="animate-fade-up mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            >
               <a
                 href={APP_RELEASE.downloadApiPath}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-7 py-4 text-base font-extrabold text-white shadow-xl shadow-pink-500/25 transition-all hover:scale-[1.02] hover:shadow-2xl hover:shadow-pink-500/35"
+                className="cta-shine inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#FF4479] to-[#B81D5B] px-7 py-4 text-base font-extrabold text-white shadow-xl shadow-pink-500/25 transition-all duration-300 hover:scale-[1.03] hover:shadow-2xl hover:shadow-pink-500/35"
               >
                 <Download className="h-5 w-5" />
                 <span>Download Official APK (Free)</span>
               </a>
               <Link
                 href="/compare"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-purple-200 bg-white px-6 py-4 text-base font-bold text-[#4C1D57] shadow-sm transition-colors hover:border-pink-300 hover:bg-pink-50/40"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-purple-200 bg-white px-6 py-4 text-base font-bold text-[#4C1D57] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-300 hover:bg-pink-50/40"
               >
                 <span>Compare vs Other Apps</span>
                 <ArrowRight className="h-4 w-4" />
@@ -174,10 +188,10 @@ export default function HomePage() {
           {/* Right side Dual Phone Showcase */}
           <div className="relative flex justify-center lg:col-span-5">
             <div className="relative flex items-center justify-center">
-              <div className="absolute -inset-8 rounded-full bg-gradient-to-tr from-pink-400/25 via-purple-400/20 to-emerald-300/20 blur-3xl" />
+              <div className="animate-blob-pulse absolute -inset-8 rounded-full bg-gradient-to-tr from-pink-400/25 via-purple-400/20 to-emerald-300/20 blur-3xl" />
 
               {/* Back Phone (Home Screen) */}
-              <div className="relative -mr-10 hidden w-[205px] -rotate-6 overflow-hidden rounded-[2.2rem] border-[6px] border-slate-800 bg-white opacity-95 shadow-2xl sm:block">
+              <div className="animate-float-alt relative -mr-10 hidden w-[205px] overflow-hidden rounded-[2.2rem] border-[6px] border-slate-800 bg-white opacity-95 shadow-2xl transition-transform duration-500 hover:z-20 hover:scale-[1.03] sm:block">
                 <div className="relative aspect-[9/19.2] w-full">
                   <Image
                     src="/screenshots/home-screen.png"
@@ -190,7 +204,7 @@ export default function HomePage() {
               </div>
 
               {/* Front Phone (HD FREE Live Call Screen) */}
-              <div className="relative z-10 w-[250px] rotate-2 overflow-hidden rounded-[2.6rem] border-[8px] border-slate-900 bg-white shadow-2xl shadow-purple-950/25 sm:w-[265px]">
+              <div className="animate-float-front relative z-10 w-[250px] overflow-hidden rounded-[2.6rem] border-[8px] border-slate-900 bg-white shadow-2xl shadow-purple-950/25 transition-transform duration-500 hover:scale-[1.02] sm:w-[265px]">
                 <div className="relative aspect-[9/19.2] w-full">
                   <Image
                     src="/screenshots/call-screen.png"
@@ -203,8 +217,21 @@ export default function HomePage() {
                 </div>
               </div>
 
+              {/* Floating Live Reactions */}
+              <div className="animate-float-delayed absolute -right-2 top-8 z-20 hidden flex-col gap-2 sm:flex">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pink-100 bg-white/95 text-lg shadow-lg backdrop-blur-xs">
+                  💖
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pink-100 bg-white/95 text-lg shadow-lg backdrop-blur-xs">
+                  👋
+                </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pink-100 bg-white/95 text-lg shadow-lg backdrop-blur-xs">
+                  🌹
+                </span>
+              </div>
+
               {/* Floating Call Pill */}
-              <div className="absolute -bottom-4 left-2 z-20 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-sm sm:-left-6">
+              <div className="animate-float-slow absolute -bottom-4 left-2 z-20 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-sm sm:-left-6">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                   <Video className="h-4 w-4" />
                 </span>
@@ -238,25 +265,24 @@ export default function HomePage() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feat) => {
+          {FEATURES.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <article
-                key={feat.title}
-                className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-lg hover:shadow-pink-500/5"
-              >
-                <div
-                  className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border ${feat.accent}`}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-5 text-lg font-extrabold text-slate-900">
-                  {feat.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {feat.description}
-                </p>
-              </article>
+              <Reveal key={feat.title} delay={idx * 70}>
+                <article className="group h-full rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-xl hover:shadow-pink-500/10">
+                  <div
+                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${feat.accent}`}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-extrabold text-slate-900">
+                    {feat.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {feat.description}
+                  </p>
+                </article>
+              </Reveal>
             );
           })}
         </div>
@@ -280,7 +306,9 @@ export default function HomePage() {
               screens — from anonymous avatar setup to live HD free calls.
             </p>
           </div>
-          <ScreenshotShowcase />
+          <Reveal>
+            <ScreenshotShowcase />
+          </Reveal>
         </div>
       </section>
 
@@ -302,16 +330,16 @@ export default function HomePage() {
           </div>
           <Link
             href="/compare"
-            className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/70 px-5 py-2.5 text-sm font-bold text-[#B81D5B] transition-colors hover:bg-pink-100"
+            className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50/70 px-5 py-2.5 text-sm font-bold text-[#B81D5B] transition-all duration-300 hover:-translate-y-0.5 hover:bg-pink-100"
           >
             <span>Read Full Comparison</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-10">
+        <Reveal className="mt-10">
           <ComparisonTable />
-        </div>
+        </Reveal>
       </section>
 
       {/* Direct APK Installation Guide */}
@@ -333,7 +361,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <InstallSteps />
+          <Reveal className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <InstallSteps />
+            </div>
+            <div className="lg:col-span-5">
+              <ApkQrCard compact />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -347,36 +382,40 @@ export default function HomePage() {
             Frequently Asked Questions
           </h2>
         </div>
-        <FaqAccordion />
+        <Reveal>
+          <FaqAccordion />
+        </Reveal>
       </section>
 
       {/* Bottom CTA Banner */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="gradient-brand relative overflow-hidden rounded-[2.25rem] px-6 py-12 text-center text-white shadow-2xl shadow-pink-500/20 sm:px-12 sm:py-16">
-          <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-            Ready for Unlimited Free Calls on VibeMatch?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base text-pink-50/90">
-            Download the official Android APK directly from our website today.
-            No Play Store required, no coins, and free avatars included.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
-            <a
-              href={APP_RELEASE.downloadApiPath}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-[#B81D5B] shadow-lg transition-transform hover:scale-[1.02]"
-            >
-              <Download className="h-5 w-5" />
-              <span>Download {APP_RELEASE.fileName}</span>
-            </a>
-            <Link
-              href="/download"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
-            >
-              <span>APK Details &amp; Checksum</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+        <Reveal>
+          <div className="gradient-brand relative overflow-hidden rounded-[2.25rem] px-6 py-12 text-center text-white shadow-2xl shadow-pink-500/20 sm:px-12 sm:py-16">
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">
+              Ready for Unlimited Free Calls on VibeMatch?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-base text-pink-50/90">
+              Download the official Android APK directly from our website today.
+              No Play Store required, no coins, and free avatars included.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+              <a
+                href={APP_RELEASE.downloadApiPath}
+                className="cta-shine inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-4 text-base font-extrabold text-[#B81D5B] shadow-lg transition-transform duration-300 hover:scale-[1.03]"
+              >
+                <Download className="h-5 w-5" />
+                <span>Download {APP_RELEASE.fileName}</span>
+              </a>
+              <Link
+                href="/download"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 py-4 text-base font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+              >
+                <span>APK Details &amp; Checksum</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );
