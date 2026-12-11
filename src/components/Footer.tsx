@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { APP_RELEASE } from "@/lib/site";
+import { FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa";
+
 
 export function Footer() {
   return (
@@ -28,11 +30,17 @@ export function Footer() {
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
+
+
+
               <span>
                 Official Direct APK Website • Not Hosted on Google Play Store
               </span>
+
+
             </div>
           </div>
+
 
           <div>
             <h3 className="text-sm font-bold text-slate-900">Product</h3>
@@ -100,6 +108,36 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
+          </div>
+
+          <div className="mt-5 flex items-center gap-4">
+            <Link
+              href="https://www.youtube.com/@Vibematch-i4w"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-red-600 hover:scale-110 transition-transform"
+            >
+              <FaYoutube size={40} />
+            </Link>
+            <Link
+              href="https://www.instagram.com/vibematch.bond/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pink-600 hover:scale-110 transition-transform"
+            >
+              <FaInstagram size={40} />
+            </Link>
+
+            <Link
+              href="https://www.facebook.com/profile.php?id=61597207691361"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:scale-110 transition-transform"
+            >
+              <FaFacebook size={40} />
+            </Link>
+
+
           </div>
         </div>
 
