@@ -2,6 +2,13 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
   "https://vibematch.app";
 
+export const CONTACT_WEBSITE =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://vibematch.bond";
+
+export const SUPPORT_EMAIL =
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@vibematch.bond";
+
 export const APP_RELEASE = {
   name: "VibeMatch",
   version: "1.0.0",

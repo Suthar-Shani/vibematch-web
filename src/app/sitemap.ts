@@ -7,6 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   cacheLife("max");
 
   const now = new Date("2026-12-04T00:00:00.000Z");
+  const legalUpdated = new Date("2026-12-14T00:00:00.000Z");
 
   return [
     {
@@ -29,13 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${SITE_URL}/terms`,
-      lastModified: now,
+      lastModified: legalUpdated,
       changeFrequency: "monthly",
       priority: 0.5,
     },

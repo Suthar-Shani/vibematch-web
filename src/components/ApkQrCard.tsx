@@ -161,7 +161,11 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
 
           {/* White Phone Screen */}
           <div className="flex flex-col items-center rounded-[1.25rem] bg-white px-3.5 pb-3 pt-3">
-            <div className="relative p-2">
+            <a
+              href={APP_RELEASE.downloadApiPath}
+              aria-label={`Download ${APP_RELEASE.fileName}`}
+              className="group relative block p-2 transition-transform hover:scale-[1.03]"
+            >
               {/* Scan Corner Brackets */}
               <span className="pointer-events-none absolute left-0 top-0 h-3.5 w-3.5 rounded-tl border-l-[2.5px] border-t-[2.5px] border-[#4C1D95]" />
               <span className="pointer-events-none absolute right-0 top-0 h-3.5 w-3.5 rounded-tr border-r-[2.5px] border-t-[2.5px] border-[#4C1D95]" />
@@ -185,7 +189,7 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
                 )}
                 <div className="animate-qr-scan pointer-events-none absolute inset-x-0 top-0 h-1 rounded-full bg-gradient-to-r from-transparent via-[#FF4479]/75 to-transparent" />
               </div>
-            </div>
+            </a>
 
             {/* Animated QR SCAN Pill inside Phone */}
             <a
