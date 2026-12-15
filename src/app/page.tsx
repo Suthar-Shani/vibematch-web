@@ -291,7 +291,7 @@ export default function HomePage() {
       {/* Interactive Real App Screenshots */}
       <section
         id="screenshots"
-        className="border-y border-pink-100/70 bg-[#FAF7FC] py-20"
+        className="overflow-hidden border-y border-pink-100/70 bg-[#FAF7FC] py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -361,14 +361,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <Reveal className="grid items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
               <InstallSteps />
-            </div>
-            <div className="lg:col-span-5">
+            </Reveal>
+            <Reveal className="lg:col-span-5" delay={100}>
               <ApkQrCard compact />
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 

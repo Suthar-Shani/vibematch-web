@@ -106,20 +106,18 @@ const softwareAppJsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <head>
+      <body className="flex min-h-full flex-col bg-white text-slate-900">
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-59SL99HZ"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
-        <Script id="google-tag-manager" strategy="beforeInteractive">
+        <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
           `}
         </Script>
-      </head>
-      <body className="flex min-h-full flex-col bg-white text-slate-900">
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={softwareAppJsonLd} />
         <Navbar />

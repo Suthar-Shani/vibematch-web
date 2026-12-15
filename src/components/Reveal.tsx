@@ -2,6 +2,34 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+type RevealCallback = () => void;
+const listeners = new Map<Element, RevealCallback>();
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver | null {
+  if (typeof IntersectionObserver === "undefined") {
+    return null;
+  }
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const cb = listeners.get(entry.target);
+            if (cb) {
+              cb();
+              listeners.delete(entry.target);
+            }
+            sharedObserver?.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -16px 0px" }
+    );
+  }
+  return sharedObserver;
+}
+
 export function Reveal({
   children,
   className = "",
@@ -16,26 +44,24 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
+    if (!el || visible) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
+    const observer = getSharedObserver();
+    if (!observer) {
+      const frameId = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frameId);
+    }
 
+    listeners.set(el, () => setVisible(true));
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+
+    return () => {
+      listeners.delete(el);
+      observer.unobserve(el);
+    };
+  }, [visible]);
 
   return (
     <div

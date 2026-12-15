@@ -25,7 +25,7 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
     async function generate() {
       try {
         const dataUrl = await QRCode.toDataURL(downloadUrl, {
-          width: 512,
+          width: 272,
           margin: 1,
           errorCorrectionLevel: "M",
           color: {
@@ -155,7 +155,7 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
         </svg>
 
         {/* Center Giant Phone Frame with Real Scannable QR */}
-        <div className="relative z-10 flex flex-col items-center rounded-[1.7rem] border-[5px] border-[#4C1D95] bg-[#6D28D9] p-1.5 shadow-2xl shadow-purple-900/25">
+        <div className="relative z-20 flex flex-col items-center rounded-[1.7rem] border-[5px] border-[#4C1D95] bg-[#6D28D9] p-1.5 shadow-2xl shadow-purple-900/25">
           {/* Top speaker */}
           <div className="mb-1.5 mt-0.5 h-1 w-10 rounded-full bg-purple-200/80" />
 
@@ -208,7 +208,7 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
         {/* Left Illustrated Character (Boy with Phone) */}
         <svg
           viewBox="0 0 120 260"
-          className="animate-gentle-sway pointer-events-none absolute bottom-2 left-0 z-20 h-[230px] w-[106px] sm:left-2"
+          className="animate-gentle-sway pointer-events-none absolute bottom-2 left-1 z-10 hidden h-[200px] w-[92px] sm:block"
           aria-hidden="true"
         >
           {/* Legs / Jeans */}
@@ -236,7 +236,7 @@ export function ApkQrCard({ compact = false }: { compact?: boolean }) {
         {/* Right Illustrated Character (Girl with Phone) */}
         <svg
           viewBox="0 0 120 260"
-          className="animate-gentle-sway pointer-events-none absolute bottom-2 right-0 z-20 h-[225px] w-[104px] sm:right-2"
+          className="animate-gentle-sway pointer-events-none absolute bottom-2 right-1 z-10 hidden h-[196px] w-[90px] sm:block"
           style={{ animationDelay: "0.8s" }}
           aria-hidden="true"
         >

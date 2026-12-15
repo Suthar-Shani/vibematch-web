@@ -32,38 +32,56 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
+let cachedQrMap: Record<string, string> | null = null;
+let pendingQrPromise: Promise<Record<string, string>> | null = null;
+
+function getSocialQrMap(): Promise<Record<string, string>> {
+  if (cachedQrMap) {
+    return Promise.resolve(cachedQrMap);
+  }
+  if (!pendingQrPromise) {
+    pendingQrPromise = Promise.all(
+      SOCIAL_LINKS.map(async (item) => {
+        try {
+          const dataUrl = await QRCode.toDataURL(item.href, {
+            width: 160,
+            margin: 1,
+            errorCorrectionLevel: "M",
+            color: {
+              dark: "#1E1B4B",
+              light: "#FFFFFF",
+            },
+          });
+          return [item.name, dataUrl] as const;
+        } catch {
+          return [item.name, ""] as const;
+        }
+      })
+    ).then((entries) => {
+      cachedQrMap = Object.fromEntries(entries);
+      return cachedQrMap;
+    });
+  }
+  return pendingQrPromise;
+}
+
 export function SocialQrLinks() {
-  const [qrMap, setQrMap] = useState<Record<string, string>>({});
+  const [qrMap, setQrMap] = useState<Record<string, string>>(
+    () => cachedQrMap ?? {}
+  );
 
   useEffect(() => {
+    if (cachedQrMap) {
+      return;
+    }
     let cancelled = false;
 
-    async function generateAll() {
-      const entries = await Promise.all(
-        SOCIAL_LINKS.map(async (item) => {
-          try {
-            const dataUrl = await QRCode.toDataURL(item.href, {
-              width: 160,
-              margin: 1,
-              errorCorrectionLevel: "M",
-              color: {
-                dark: "#1E1B4B",
-                light: "#FFFFFF",
-              },
-            });
-            return [item.name, dataUrl] as const;
-          } catch {
-            return [item.name, ""] as const;
-          }
-        })
-      );
-
+    getSocialQrMap().then((resolved) => {
       if (!cancelled) {
-        setQrMap(Object.fromEntries(entries));
+        setQrMap(resolved);
       }
-    }
+    });
 
-    generateAll();
     return () => {
       cancelled = true;
     };

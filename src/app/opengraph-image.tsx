@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { APP_RELEASE } from "@/lib/site";
 
 export const alt =
   "VibeMatch — 100% Free HD Voice & Video Call App (Direct Official APK)";
@@ -136,7 +137,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <div style={{ fontSize: "22px", color: "#6B7280", fontWeight: 600 }}>
-            Android 7.0+ • 87.5 MB
+            {APP_RELEASE.minAndroid} • {APP_RELEASE.fileSize}
           </div>
         </div>
       </div>
