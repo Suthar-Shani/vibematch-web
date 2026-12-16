@@ -136,8 +136,15 @@ export default function OpenGraphImage() {
               Compare vs Other Apps
             </span>
           </div>
-          <div style={{ fontSize: "22px", color: "#6B7280", fontWeight: 600 }}>
-            {APP_RELEASE.minAndroid} • {APP_RELEASE.fileSize}
+          <div
+            style={{
+              display: "flex",
+              fontSize: "22px",
+              color: "#6B7280",
+              fontWeight: 600,
+            }}
+          >
+            {`${APP_RELEASE.minAndroid} • ${APP_RELEASE.fileSize}`}
           </div>
         </div>
       </div>
