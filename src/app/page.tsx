@@ -134,13 +134,13 @@ export default function HomePage() {
                   <Download className="h-5 w-5" />
                   <span>Download Official APK (Free)</span>
                 </ShimmerButton>
-                <a
-                  href="#vibe-picker"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-4 text-base font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B8FF3B]/50 hover:bg-white/10"
+                <Link
+                  href="/app"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B8FF3B]/45 bg-[#B8FF3B]/10 px-6 py-4 text-base font-extrabold text-[#B8FF3B] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B8FF3B]/20"
                 >
-                  <Sparkles className="h-4 w-4 text-[#B8FF3B]" />
-                  <span>Try Vibe Check</span>
-                </a>
+                  <Sparkles className="h-4 w-4" />
+                  <span>Launch Web Match</span>
+                </Link>
               </div>
             </BlurFade>
 

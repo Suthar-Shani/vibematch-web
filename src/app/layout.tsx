@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { FooterGate } from "@/components/FooterGate";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, APP_RELEASE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -122,8 +122,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={websiteJsonLd} />
         <JsonLd data={softwareAppJsonLd} />
         <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <main className="flex flex-1 flex-col">{children}</main>
+        <FooterGate />
       </body>
     </html>
   );

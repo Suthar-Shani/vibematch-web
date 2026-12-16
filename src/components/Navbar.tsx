@@ -36,6 +36,13 @@ export function Navbar() {
           className="hidden items-center gap-6 text-sm font-semibold text-slate-300 md:flex"
         >
           <Link
+            href="/app"
+            className="inline-flex items-center gap-1.5 font-extrabold text-[#B8FF3B] transition-colors hover:text-white"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#B8FF3B]" />
+            <span>Live Match</span>
+          </Link>
+          <Link
             href="/#vibe-picker"
             className="transition-colors hover:text-[#B8FF3B]"
           >

@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { APP_RELEASE } from "@/lib/site";
 
 const MOBILE_LINKS = [
+  { href: "/app", label: "Live Web Match ⚡" },
   { href: "/#vibe-picker", label: "Try Vibe Check ✨" },
   { href: "/#features", label: "Features" },
   { href: "/#screenshots", label: "App Preview" },
