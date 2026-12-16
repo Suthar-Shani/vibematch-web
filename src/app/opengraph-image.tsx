@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { APP_RELEASE } from "@/lib/site";
 
 export const alt =
-  "VibeMatch — 100% Free HD Voice & Video Call App (Direct Official APK)";
+  "VibeMatch — No Coins. Free HD Voice & Video Calls (Direct Official APK)";
 export const size = {
   width: 1200,
   height: 630,
@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "56px 64px",
           background:
-            "linear-gradient(135deg, #FFF5F8 0%, #FFFFFF 52%, #F5EEFF 100%)",
+            "radial-gradient(circle at 14% 20%, rgba(255, 59, 127, 0.28), transparent 45%), radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.3), transparent 45%), linear-gradient(135deg, #07050F 0%, #110B24 55%, #07050F 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -38,26 +38,28 @@ export default function OpenGraphImage() {
                 width: "64px",
                 height: "64px",
                 borderRadius: "18px",
-                background: "linear-gradient(135deg, #FF6B98 0%, #E11D62 100%)",
+                background: "linear-gradient(135deg, #FF3B7F 0%, #9333EA 100%)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 color: "#FFFFFF",
                 fontSize: "34px",
-                fontWeight: 800,
+                fontWeight: 900,
               }}
             >
               V
             </div>
             <div
               style={{
+                display: "flex",
                 fontSize: "36px",
                 fontWeight: 900,
                 letterSpacing: "0.04em",
-                color: "#B81D5B",
+                color: "#FFFFFF",
               }}
             >
-              VIBEMATCH
+              <span>VIBE</span>
+              <span style={{ color: "#FF4D8D" }}>MATCH</span>
             </div>
           </div>
           <div
@@ -66,14 +68,14 @@ export default function OpenGraphImage() {
               alignItems: "center",
               padding: "10px 22px",
               borderRadius: "999px",
-              background: "#ECFDF5",
-              border: "2px solid #10B981",
-              color: "#047857",
+              background: "rgba(184, 255, 59, 0.14)",
+              border: "2px solid rgba(184, 255, 59, 0.6)",
+              color: "#B8FF3B",
               fontSize: "22px",
-              fontWeight: 700,
+              fontWeight: 800,
             }}
           >
-            HD • 100% FREE CALLS
+            HD • 0 COINS • 100% FREE
           </div>
         </div>
 
@@ -82,26 +84,25 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: "62px",
+              fontSize: "66px",
               fontWeight: 900,
-              lineHeight: 1.08,
-              color: "#181024",
+              lineHeight: 1.05,
+              color: "#FFFFFF",
             }}
           >
-            <span>Free Voice &amp; Video Calls.</span>
-            <span>Zero Coins. Direct APK.</span>
+            <span>No Coins. Just Real Vibes.</span>
+            <span style={{ color: "#FF4D8D" }}>Free HD Voice &amp; Video.</span>
           </div>
           <div
             style={{
-              fontSize: "28px",
-              color: "#4B5563",
-              maxWidth: "920px",
-              lineHeight: 1.35,
+              fontSize: "27px",
+              color: "#CBD5E1",
+              maxWidth: "940px",
+              lineHeight: 1.38,
             }}
           >
-            Meet new friends anonymously with free illustrated avatars, gender
-            matching, and 7 Indian languages. Not on Play Store — download safely
-            from our official website.
+            Pick a free anime avatar, match by gender &amp; 7 Indian languages,
+            and call free without Play Store paywalls. Direct Official APK.
           </div>
         </div>
 
@@ -110,27 +111,28 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "2px solid #F3E8FF",
+            borderTop: "2px solid rgba(255, 255, 255, 0.12)",
             paddingTop: "24px",
           }}
         >
-          <div style={{ display: "flex", gap: "16px", fontSize: "22px", fontWeight: 700 }}>
+          <div style={{ display: "flex", gap: "16px", fontSize: "22px", fontWeight: 800 }}>
             <span
               style={{
-                padding: "10px 20px",
-                borderRadius: "14px",
-                background: "#FF4479",
-                color: "#FFFFFF",
+                padding: "12px 24px",
+                borderRadius: "999px",
+                background: "#B8FF3B",
+                color: "#07050F",
               }}
             >
-              Download Official Android APK
+              Download Official APK (Free)
             </span>
             <span
               style={{
-                padding: "10px 20px",
-                borderRadius: "14px",
-                background: "#F3E8FF",
-                color: "#5B21B6",
+                padding: "12px 24px",
+                borderRadius: "999px",
+                background: "rgba(255, 255, 255, 0.08)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                color: "#FFFFFF",
               }}
             >
               Compare vs Other Apps
@@ -140,8 +142,8 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: "22px",
-              color: "#6B7280",
-              fontWeight: 600,
+              color: "#94A3B8",
+              fontWeight: 700,
             }}
           >
             {`${APP_RELEASE.minAndroid} • ${APP_RELEASE.fileSize}`}

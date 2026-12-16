@@ -10,25 +10,22 @@ const SOCIAL_LINKS = [
     name: "YouTube",
     href: "https://www.youtube.com/@Vibematch-i4w",
     icon: FaYoutube,
-    color: "#DC2626",
     cardClass:
-      "border-red-200/80 bg-red-50/60 text-red-600 hover:border-red-300 hover:bg-red-50 hover:shadow-red-100",
+      "border-red-500/30 bg-red-500/10 text-red-300 hover:border-red-400/60 hover:bg-red-500/20",
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/vibematch.bond/",
     icon: FaInstagram,
-    color: "#DB2777",
     cardClass:
-      "border-pink-200/80 bg-pink-50/60 text-pink-600 hover:border-pink-300 hover:bg-pink-50 hover:shadow-pink-100",
+      "border-pink-500/30 bg-pink-500/10 text-pink-300 hover:border-pink-400/60 hover:bg-pink-500/20",
   },
   {
     name: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61597207691361",
     icon: FaFacebook,
-    color: "#2563EB",
     cardClass:
-      "border-blue-200/80 bg-blue-50/60 text-blue-600 hover:border-blue-300 hover:bg-blue-50 hover:shadow-blue-100",
+      "border-blue-500/30 bg-blue-500/10 text-blue-300 hover:border-blue-400/60 hover:bg-blue-500/20",
   },
 ] as const;
 
@@ -48,7 +45,7 @@ function getSocialQrMap(): Promise<Record<string, string>> {
             margin: 1,
             errorCorrectionLevel: "M",
             color: {
-              dark: "#1E1B4B",
+              dark: "#0F0720",
               light: "#FFFFFF",
             },
           });
@@ -100,9 +97,9 @@ export function SocialQrLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Follow VibeMatch on ${name}`}
-            className={`group flex flex-col items-center gap-2 rounded-2xl border p-2.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${cardClass}`}
+            className={`group flex flex-col items-center gap-2 rounded-2xl border p-2.5 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}
           >
-            <div className="overflow-hidden rounded-lg bg-white p-1 shadow-xs">
+            <div className="overflow-hidden rounded-lg bg-white p-1">
               {qrMap[name] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

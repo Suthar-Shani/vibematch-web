@@ -14,7 +14,11 @@ export function FaqAccordion() {
         return (
           <div
             key={item.question}
-            className="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm transition-shadow hover:shadow-md"
+            className={`overflow-hidden rounded-2xl border transition-all ${
+              isOpen
+                ? "border-pink-400/40 bg-white/[0.07] shadow-lg shadow-pink-500/10"
+                : "border-white/10 bg-white/[0.03] hover:border-white/20"
+            }`}
           >
             <button
               type="button"
@@ -22,17 +26,17 @@ export function FaqAccordion() {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
             >
-              <span className="text-base font-bold text-slate-900">
+              <span className="text-base font-bold text-white">
                 {item.question}
               </span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#B81D5B] transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 text-[#FF4D8D] transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="border-t border-pink-50 px-6 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
+              <div className="border-t border-white/10 px-6 pb-5 pt-3 text-sm leading-relaxed text-slate-300">
                 {item.answer}
               </div>
             )}

@@ -5,9 +5,10 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, APP_RELEASE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const viewport: Viewport = {
-  themeColor: "#ff4479",
+  themeColor: "#07050f",
   width: "device-width",
   initialScale: 1,
 };
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "VibeMatch — Free HD Voice & Video Call App | Direct Official APK",
+      "VibeMatch — No Coins. Free HD Voice & Video Calls | Direct Official APK",
     template: "%s | VibeMatch",
   },
   description:
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "VibeMatch",
-    title: "VibeMatch — 100% Free Voice & Video Call App (Direct APK)",
+    title: "VibeMatch — No Coins. Free HD Voice & Video Calls (Direct APK)",
     description:
       "Meet new friends anonymously with free HD voice & video calls, free avatars, and language matching. Direct official Android APK download.",
   },
@@ -105,8 +106,8 @@ const softwareAppJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-white text-slate-900">
+    <html lang="en" className={cn("dark h-full antialiased")}>
+      <body className="flex min-h-full flex-col bg-[#07050F] text-slate-100 selection:bg-[#FF3B7F] selection:text-white">
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-59SL99HZ"
           strategy="afterInteractive"

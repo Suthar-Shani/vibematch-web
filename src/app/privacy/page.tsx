@@ -182,7 +182,7 @@ export default function PrivacyPage() {
         intro="For privacy-related questions, concerns or requests, contact us:"
       />
 
-      <p className="rounded-2xl border border-pink-100 bg-pink-50/50 p-5 text-center text-sm font-semibold text-slate-700">
+      <p className="rounded-2xl border border-pink-400/25 bg-pink-500/10 p-5 text-center text-sm font-semibold text-pink-100">
         Our goal is to provide temporary, anonymous communication without
         requiring permanent accounts, profiles or conversation histories.
       </p>

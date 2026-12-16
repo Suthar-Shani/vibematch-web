@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { APP_RELEASE } from "@/lib/site";
 
 const MOBILE_LINKS = [
+  { href: "/#vibe-picker", label: "Try Vibe Check ✨" },
   { href: "/#features", label: "Features" },
   { href: "/#screenshots", label: "App Preview" },
   { href: "/compare", label: "Compare Apps" },
@@ -26,7 +27,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-menu"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-pink-200 bg-white text-slate-700 transition-colors hover:bg-pink-50 hover:text-[#B81D5B]"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-pink-400/50 hover:bg-white/10 hover:text-white"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -35,7 +36,7 @@ export function MobileNav() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile Navigation"
-          className="absolute inset-x-0 top-full border-b border-pink-100 bg-white/95 px-4 py-4 shadow-lg backdrop-blur-md"
+          className="absolute inset-x-0 top-full border-b border-white/10 bg-[#0D0919]/95 px-4 py-4 shadow-2xl backdrop-blur-xl"
         >
           <ul className="flex flex-col gap-1">
             {MOBILE_LINKS.map((item) => (
@@ -43,7 +44,7 @@ export function MobileNav() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-pink-50 hover:text-[#B81D5B]"
+                  className="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10 hover:text-[#B8FF3B]"
                 >
                   {item.label}
                 </Link>
